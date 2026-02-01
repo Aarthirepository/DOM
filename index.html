@@ -1,26 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-  </head>
-  <body style="margin: 0">
-    <div id="header" style="padding: 1rem 0; background-color: lightblue">
-      <h1 id="main-heading" style="margin: 0">Fruit Shop</h1>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+  <title>Document</title>
+</head>
+<body>
+  <form onsubmit="handleFormSubmit(event)" >
+    <div>
+      <h1>Booking Appointment</h1>
+      <label for="name">UserName</label>
+      <input type="text" name="name" id="name">
+    </div>
+    
+    <div>
+      <label for="email">Email</label>
+      <input type="text" name="email" id="email">
     </div>
     <div>
-      <h2 id="basket-heading">Fruits In Basket</h2>
-      <ul class="fruits">
-        <li class="fruit">Banana</li>
-        <li class="fruit">Apple</li>
-        <li class="fruit">Orange</li>
-        <li class="fruit">Kiwi</li>
-        <li>Mango</li>
-      </ul>
+      <label for="phone"> phone</label>
+      <input type="tel" name="phone" id="phone">
     </div>
-    <div id="thanks"></div>
-  </body>
-  <script src="index.js"></script>
+    <button type="submit">Submit</button>
+  </form>
+  <ul></ul>
+</body>
+<script src="frontend.js"></script>
 </html>

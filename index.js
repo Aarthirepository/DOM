@@ -1,10 +1,25 @@
 
+const express = require("express");
+const cors = require("cors");
 
-// Write your code below:
-const listitems = document.getElementsByTagName('li')
+const db = require("./utils/db-connection");
+const userRoutes = require("./routes/userRoutes");
 
-listitems[4].style.color = 'blue'
+const app = express();
 
-for (let i = 0; i < listitems.length; i++){
-    listitems[i].style.fontStyle='italic'
-}
+app.use(cors());
+app.use(express.json());
+
+/* Routes */
+app.use(userRoutes);
+
+/* DB sync + server start */
+db.sync({ force: true })
+  .then(() => {
+    app.listen(3000, () => {
+      console.log("Server is connected");
+    });
+  })
+  .catch((err) => {
+    console.log(err);
+  });
